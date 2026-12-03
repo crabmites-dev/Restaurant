@@ -122,6 +122,27 @@ class _MyHomePageState extends State<MyHomePage> {
               onPressed: () => Navigator.of(context).pop(),
               child: const Text("Fermer"),
             ),
+            if (platsChoisis.isNotEmpty)
+              ElevatedButton(
+                onPressed: () {
+                  Navigator.of(context).pop();
+                  setState(() {
+                    for (var plat in plats) {
+                      plat.quantite = 0;
+                    }
+                  });
+                  ScaffoldMessenger.of(this.context).showSnackBar(
+                    SnackBar(
+                      content: Text(
+                        "Commande effectuée ! Total : ${prixTotal.toStringAsFixed(0)} FCFA",
+                      ),
+                      backgroundColor: Colors.green,
+                      duration: const Duration(seconds: 3),
+                    ),
+                  );
+                },
+                child: const Text("Commander"),
+              ),
           ],
         );
       },
